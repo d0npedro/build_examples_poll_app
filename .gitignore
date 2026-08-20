@@ -1,0 +1,16 @@
+node_modules
+.output
+.tanstack
+.nitro
+.vercel
+dist
+*.log
+.env
+.env.*
+.node_modules.lock
+screenshots
+artifacts
+.grok
+AGENTS.md
+AGENTS.project.md
+scripts/_poll-qa.mjs

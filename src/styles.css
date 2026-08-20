@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0d10;
+  --color-surface: #14151a;
+  --color-elevated: #1c1d24;
+  --color-fg: #f3f1ea;
+  --color-muted: #8e9098;
+  --color-subtle: #6b6d75;
+  --color-primary: #c5ccd4;
+  --color-primary-fg: #0c0d10;
+  --color-border: #2a2b32;
+  --color-border-strong: #3d3f48;
+  --color-bar: #d7dce3;
+  --color-bar-muted: #3a3c45;
+  --color-live: #8aa392;
+
+  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-soft: 0 12px 40px -16px rgb(0 0 0 / 0.45);
+}
+
+:root {
+  --motion-stagger: 40ms;
+  --motion-micro: 80ms;
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --motion-medium: 350ms;
+  --motion-slow: 400ms;
+  --motion-emphasis: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: ease-in-out;
+  --motion-y-base: 8px;
+  --motion-y-micro: 4px;
+  --motion-scale-modal: 0.96;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .app-shell {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    background-image: radial-gradient(
+      ellipse 90% 50% at 50% -8%,
+      #16171d 0%,
+      transparent 70%
+    );
+  }
+
+  .view-enter {
+    animation: view-in var(--motion-slow) var(--ease-smooth-out) both;
+  }
+
+  .option-row {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 3.5rem;
+    text-align: left;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    transition:
+      border-color var(--motion-fast) var(--ease-out),
+      background-color var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) var(--ease-out),
+      transform var(--motion-quick) var(--ease-out),
+      opacity var(--motion-fast) var(--ease-out),
+      color var(--motion-fast) var(--ease-out);
+  }
+
+  .option-row:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-primary) 50%, transparent);
+    outline-offset: 2px;
+  }
+
+  .option-row:not(:disabled):hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-elevated);
+  }
+
+  .option-row:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  .option-row[data-selected="true"] {
+    border-color: var(--color-primary);
+    background-color: var(--color-elevated);
+    box-shadow: 0 0 0 1px
+      color-mix(in oklab, var(--color-primary) 35%, transparent);
+  }
+
+  .option-row[data-disabled="true"]:not([data-selected="true"]) {
+    color: var(--color-muted);
+    opacity: 0.72;
+  }
+
+  .option-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    transform: scaleX(var(--bar-scale, 0));
+    transform-origin: left center;
+    background-color: color-mix(in oklab, var(--color-bar) 18%, transparent);
+    transition: transform var(--motion-emphasis) var(--ease-smooth-out);
+    pointer-events: none;
+  }
+
+  .option-row[data-selected="true"] .option-bar {
+    background-color: color-mix(in oklab, var(--color-bar) 28%, transparent);
+  }
+
+  .option-row[data-lead="true"] .option-bar {
+    background-color: color-mix(in oklab, var(--color-bar) 24%, transparent);
+  }
+
+  .option-row[data-disabled="true"]:not([data-selected="true"]) .option-bar {
+    background-color: color-mix(in oklab, var(--color-bar-muted) 70%, transparent);
+  }
+
+  .live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-muted);
+  }
+
+  .live-dot[data-active="true"] {
+    background-color: var(--color-live);
+    animation: live-pulse 1.8s var(--ease-out) infinite;
+  }
+
+  .count-tick {
+    display: inline-block;
+    animation: count-in var(--motion-quick) var(--ease-out);
+  }
+
+  .stagger-in > * {
+    animation: view-in var(--motion-slow) var(--ease-smooth-out) both;
+  }
+
+  .stagger-in > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .stagger-in > *:nth-child(2) {
+    animation-delay: calc(var(--motion-stagger) * 2);
+  }
+  .stagger-in > *:nth-child(3) {
+    animation-delay: calc(var(--motion-stagger) * 4);
+  }
+  .stagger-in > *:nth-child(4) {
+    animation-delay: calc(var(--motion-stagger) * 6);
+  }
+  .stagger-in > *:nth-child(5) {
+    animation-delay: calc(var(--motion-stagger) * 8);
+  }
+  .stagger-in > *:nth-child(6) {
+    animation-delay: calc(var(--motion-stagger) * 10);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-y-base));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(var(--motion-y-micro));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-live) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .stagger-in > *,
+  .count-tick {
+    animation: none;
+  }
+
+  .option-bar,
+  .option-row {
+    transition: none;
+  }
+
+  .live-dot[data-active="true"] {
+    animation: none;
+  }
+
+  .option-row:not(:disabled):active,
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
